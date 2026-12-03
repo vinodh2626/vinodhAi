@@ -340,7 +340,7 @@ button {
 }
 
 .welcome {
-  margin: auto 0 35px;
+  margin: auto 0 18px;
   text-align: left;
   animation: welcomeEnter .8s ease;
 }
@@ -388,7 +388,6 @@ button {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
-  margin-bottom: 25px;
   animation: welcomeEnter 1s ease;
 }
 
