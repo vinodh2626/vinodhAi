@@ -202,6 +202,8 @@
       <div class="input-box">
 
         <textarea rows="1" [ngModel]="userMessage()" (ngModelChange)="userMessage.set($event)"
+          (input)="resizeInput($event)" [style.height.px]="inputHeight()"
+          [style.overflow-y]="inputHasOverflow() ? 'scroll' : 'hidden'"
           (keydown.enter)="handleEnter($event)" placeholder="Ask Gemini anything..."
           [disabled]="isLoading()"></textarea>
 

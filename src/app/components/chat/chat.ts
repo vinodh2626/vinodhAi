@@ -28,7 +28,8 @@ export class Chat implements OnInit, OnDestroy {
 
   formatMessage(text: string): string {
     return marked.parse(text, {
-      async: false
+      async: false,
+      breaks: true
     });
   }
 
@@ -45,6 +46,10 @@ export class Chat implements OnInit, OnDestroy {
   private gemini = inject(Gemini);
 
   userMessage = signal('');
+
+  inputHeight = signal(30);
+
+  inputHasOverflow = signal(false);
 
   messages = signal<ChatMessage[]>([]);
 
@@ -150,6 +155,7 @@ export class Chat implements OnInit, OnDestroy {
     ]);
 
     this.userMessage.set('');
+    this.resetInputSize();
 
     this.isLoading.set(true);
 
@@ -188,6 +194,26 @@ export class Chat implements OnInit, OnDestroy {
         this.saveChat();
       }
     });
+  }
+
+  resizeInput(event: Event) {
+    const textarea = event.target;
+
+    if (!(textarea instanceof HTMLTextAreaElement)) return;
+
+    const maxHeight = 74;
+    textarea.style.height = 'auto';
+    const scrollHeight = textarea.scrollHeight;
+    const height = Math.min(scrollHeight, maxHeight);
+
+    textarea.style.height = `${height}px`;
+    this.inputHeight.set(height);
+    this.inputHasOverflow.set(scrollHeight > maxHeight);
+  }
+
+  private resetInputSize() {
+    this.inputHeight.set(30);
+    this.inputHasOverflow.set(false);
   }
 
   // Word-by-word typing animation
@@ -254,6 +280,7 @@ export class Chat implements OnInit, OnDestroy {
     this.messages.set([...selectedChat.messages]);
 
     this.userMessage.set('');
+    this.resetInputSize();
   }
 
   // Start new conversation
@@ -266,6 +293,7 @@ export class Chat implements OnInit, OnDestroy {
     this.messages.set([]);
 
     this.userMessage.set('');
+    this.resetInputSize();
   }
 
   // Delete individual conversation

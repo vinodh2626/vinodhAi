@@ -461,9 +461,11 @@ button {
 }
 
 .user-message .message-bubble {
-  background: #303134;
+  width: fit-content;
+  background: #282d35;
+  border: 1px solid #353c47;
   color: #ffffff;
-  padding: 13px 19px;
+  padding: 13px 10px 13px 16px;
   border-radius: 19px 5px 19px 19px;
 }
 
@@ -505,10 +507,27 @@ button {
 
 .message-bubble {
   max-width: 75%;
+  max-height: min(60vh, 420px);
   font-size: 14px;
   line-height: 1.8;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  overflow-y: auto;
+  white-space: normal;
+  scrollbar-color: #454746 transparent;
+  scrollbar-width: thin;
+}
+
+.message-bubble::-webkit-scrollbar {
+  width: 5px;
+}
+
+.message-bubble::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.message-bubble::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #454746;
 }
 
 /* LOADING DOTS */
@@ -565,9 +584,9 @@ button {
 .input-box textarea {
   flex: 1;
   min-width: 0;
-  min-height: 24px;
+  min-height: 30px;
   resize: none;
-  max-height: 120px;
+  max-height: 74px;
   border: none;
   outline: none;
   background: transparent;
@@ -576,6 +595,28 @@ button {
   font-size: 14px;
   line-height: 1.6;
   padding: 3px 0;
+  overflow-y: hidden;
+  scrollbar-color: #71839f #292c30;
+  scrollbar-width: thin;
+}
+
+.input-box textarea::-webkit-scrollbar {
+  width: 7px;
+}
+
+.input-box textarea::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: #292c30;
+}
+
+.input-box textarea::-webkit-scrollbar-thumb {
+  border: 1px solid #292c30;
+  border-radius: 8px;
+  background: #71839f;
+}
+
+.input-box textarea::-webkit-scrollbar-thumb:hover {
+  background: #a8c7fa;
 }
 
 .input-box textarea::placeholder {
